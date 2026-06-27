@@ -1,0 +1,42 @@
+@page
+@model TaskCo.Web.Pages.Tasks.BoardModel
+@{
+    ViewData["Title"] = "Task Board";
+}
+
+<h2>Task Board</h2>
+<a href="/Projects/Index">Back to Projects</a>
+
+<div style="display:flex; gap:2rem;">
+    @foreach (var phase in new[] { "Todo", "InProgress", "Done" })
+    {
+        <div>
+            <h3>@phase</h3>
+            @foreach (var task in Model.Tasks.Where(t => t.Phase == phase))
+            {
+                <div style="border:1px solid #ccc; padding:0.5rem; margin-bottom:0.5rem;">
+                    <strong>@task.Title</strong>
+                    @if (task.DueDate.HasValue)
+                    {
+                        <br /><small>Due: @task.DueDate.Value.ToString("yyyy-MM-dd")</small>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<h3>Add Task</h3>
+<form method="post">
+    <input type="hidden" asp-for="ProjectId" />
+    <div>
+        <label>Title</label>
+        <input asp-for="NewTaskTitle" />
+    </div>
+    <button type="submit">Add Task</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}

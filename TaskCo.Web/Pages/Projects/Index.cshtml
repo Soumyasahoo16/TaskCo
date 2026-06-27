@@ -1,0 +1,26 @@
+@page
+@model TaskCo.Web.Pages.Projects.IndexModel
+@{
+    ViewData["Title"] = "My Projects";
+}
+
+<h2>My Projects</h2>
+
+<form method="post">
+    <input asp-for="NewProjectName" placeholder="Project name" />
+    <button type="submit">Create</button>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}
+
+<ul>
+    @foreach (var project in Model.Projects)
+    {
+        <li>
+            <a href="/Projects/Detail?id=@project.Id">@project.Name</a>
+        </li>
+    }
+</ul>
